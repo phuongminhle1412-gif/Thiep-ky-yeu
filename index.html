@@ -2,130 +2,161 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Gắp Ảnh Kỷ Yếu</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Gắp Ảnh Kỷ Yếu 💜</title>
 <style>
 *{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}
 body{margin:0;min-height:100vh;font-family:sans-serif;background:linear-gradient(135deg,#f5e6ff,#e0c3fc,#d4b2ff);display:flex;justify-content:center;align-items:center;overflow:hidden;color:#5e2a7e}
-.floral-bg{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
-.petal{position:absolute;font-size:22px;opacity:.75;animation:fall linear infinite}
-@keyframes fall{0%{transform:translateY(-10vh) rotate(0deg);opacity:0}15%{opacity:.85}85%{opacity:.85}100%{transform:translateY(110vh) rotate(360deg);opacity:0}}
-.box{position:relative;z-index:2;width:94%;max-width:410px;background:rgba(255,255,255,.86);border:3px solid #fff;border-radius:28px;padding:18px;box-shadow:0 16px 36px rgba(115,60,160,.25);text-align:center}
-.corner{position:absolute;font-size:24px}
-.tl{top:-10px;left:-6px}.tr{top:-10px;right:-6px}.bl{bottom:-10px;left:-6px}.br{bottom:-10px;right:-6px}
-h1{margin:4px 0;font-size:1.25rem}
-.sub{font-size:.86rem;margin-bottom:10px;color:#7b4b94;font-weight:700}
-.slots{display:flex;justify-content:center;gap:10px;margin-bottom:12px}
-.slot{width:44px;height:44px;border-radius:50%;background:#fff;border:2px dashed #c39bd3;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.bg{position:fixed;inset:0;pointer-events:none;z-index:0}
+.p{position:absolute;font-size:22px;animation:f linear infinite}
+@keyframes f{0%{transform:translateY(-10vh) rotate(0);opacity:0}20%{opacity:.85}80%{opacity:.85}100%{transform:translateY(110vh) rotate(360deg);opacity:0}}
+.box{position:relative;z-index:2;width:94%;max-width:400px;background:rgba(255,255,255,.88);border:3px solid #fff;border-radius:26px;padding:16px;box-shadow:0 14px 32px rgba(115,60,160,.25);text-align:center}
+.c{position:absolute;font-size:22px}.tl{top:-10px;left:-6px}.tr{top:-10px;right:-6px}.bl{bottom:-10px;left:-6px}.br{bottom:-10px;right:-6px}
+h1{margin:4px 0;font-size:1.2rem}
+.sub{font-size:.85rem;margin-bottom:10px;color:#7b4b94;font-weight:700}
+.slots{display:flex;justify-content:center;gap:10px;margin-bottom:10px}
+.slot{width:42px;height:42px;border-radius:50%;background:#fff;border:2px dashed #c39bd3;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .slot.ok{border:2.5px solid #8e44ad;transform:scale(1.08)}
 .slot img{width:100%;height:100%;object-fit:cover}
-.machine{position:relative;width:100%;height:290px;background:linear-gradient(180deg,#fff,#f3e5f5);border-radius:20px;border:3px solid #d7bde2;overflow:hidden}
+.m{position:relative;width:100%;height:280px;background:linear-gradient(180deg,#fff,#f3e5f5);border-radius:18px;border:3px solid #d7bde2;overflow:hidden}
 .rail{position:absolute;top:14px;left:12px;right:12px;height:6px;background:#d2b4de;border-radius:6px}
 .claw{position:absolute;top:14px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;z-index:4}
-.rope{width:4px;height:24px;background:#8e44ad;transition:height .5s ease}
-.head{width:26px;height:16px;background:#ff85a1;border-radius:10px 10px 4px 4px;border:2px solid #fff}
-.arms{position:relative;width:46px;height:26px}
-.al,.ar{position:absolute;top:-2px;width:18px;height:25px;border:4px solid #8e44ad;transition:transform .25s}
+.rope{width:4px;height:24px;background:#8e44ad;transition:height .45s}
+.head{width:26px;height:15px;background:#ff85a1;border-radius:10px 10px 4px 4px;border:2px solid #fff}
+.arms{position:relative;width:46px;height:25px}
+.al,.ar{position:absolute;top:-2px;width:18px;height:24px;border:4px solid #8e44ad;transition:transform .2s}
 .al{left:2px;border-right:none;border-bottom:none;border-radius:14px 0 0 14px;transform:rotate(18deg)}
 .ar{right:2px;border-left:none;border-bottom:none;border-radius:0 14px 14px 0;transform:rotate(-18deg)}
 .closed .al{transform:rotate(-14deg)}.closed .ar{transform:rotate(14deg)}
-.toy{position:absolute;bottom:14px;width:64px;height:64px;border-radius:50%;background:#fff;padding:4px;border:3px solid #bb8fce;box-shadow:0 5px 12px rgba(142,68,173,.25);z-index:3}
+.toy{position:absolute;bottom:14px;width:62px;height:62px;border-radius:50%;background:#fff;padding:3px;border:3px solid #bb8fce;box-shadow:0 4px 10px rgba(142,68,173,.25);z-index:3}
 .toy img{width:100%;height:100%;object-fit:cover;border-radius:50%}
-.btns{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:14px}
+.btns{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:12px}
 button{border:none;border-radius:50px;font-weight:700;cursor:pointer}
-button:active{transform:scale(.92)}
-.mv{width:54px;height:54px;font-size:1.3rem;background:#fff;color:#8e44ad;box-shadow:0 4px 12px rgba(142,68,173,.2)}
-.gr{padding:14px 24px;font-size:1rem;color:#fff;background:linear-gradient(135deg,#a569bd,#ff85a1);box-shadow:0 6px 16px rgba(165,105,189,.4)}
+.mv{width:52px;height:52px;font-size:1.3rem;background:#fff;color:#8e44ad;box-shadow:0 4px 10px rgba(142,68,173,.2)}
+.gr{padding:14px 24px;font-size:1rem;color:#fff;background:linear-gradient(135deg,#a569bd,#ff85a1)}
 .msg{height:22px;margin-top:8px;font-size:.85rem;font-weight:700;color:#9b59b6}
-#card{display:none}
-.inner{background:linear-gradient(180deg,#fff,#faf0ff);border:2px solid #d7bde2;border-radius:20px;padding:16px}
-.collage{display:flex;justify-content:center;gap:8px;margin:12px 0}
-.collage img{width:76px;height:76px;object-fit:cover;border-radius:14px;border:3px solid #fff;box-shadow:0 4px 10px rgba(142,68,173,.25)}
+#card{display:none;animation:pop .5s ease}
+@keyframes pop{0%{opacity:0;transform:scale(.8)}100%{opacity:1;transform:scale(1)}}
+.inner{background:linear-gradient(180deg,#fff,#faf0ff);border:2px solid #d7bde2;border-radius:18px;padding:16px}
+.col{display:flex;justify-content:center;gap:8px;margin:12px 0}
+.col img{width:74px;height:74px;object-fit:cover;border-radius:14px;border:3px solid #fff;box-shadow:0 4px 10px rgba(142,68,173,.25)}
 .info{background:#f5e6ff;border-radius:14px;padding:12px;margin:10px 0;text-align:left;font-size:.9rem;line-height:1.6}
-.wish{font-size:.88rem;font-style:italic;margin:10px 0 14px}
+.wish{font-size:.92rem;font-weight:700;color:#8e44ad;margin:10px 0 14px;line-height:1.5}
 .re{background:#e8daef;color:#5e2a7e;padding:9px 18px;font-size:.85rem}
 </style>
 </head>
 <body>
-<div class="floral-bg" id="bg"></div>
+<div class="bg" id="bg"></div>
 <div class="box">
-  <span class="corner tl">🪻🌸</span><span class="corner tr">🌿💜</span>
-  <span class="corner bl">🌸🌿</span><span class="corner br">🪻✨</span>
+  <span class="c tl">🪻🌸</span><span class="c tr">🌿💜</span><span class="c bl">🌸🌿</span><span class="c br">🪻✨</span>
   <div id="game">
     <h1>💜 Gắp Đủ 3 Tấm Ảnh Nhé! 💜</h1>
-    <div class="sub">Gắp hết bé này để mở thiệp mời bí mật nha~</div>
-    <div class="slots">
-      <div class="slot" id="s0">🌸</div>
-      <div class="slot" id="s1">🪻</div>
-      <div class="slot" id="s2">💜</div>
-    </div>
-    <div class="machine">
+    <div class="sub">Mấy bé ảnh đang chạy trốn đó, canh chuẩn nha~</div>
+    <div class="slots"><div class="slot" id="s0">🌸</div><div class="slot" id="s1">🪻</div><div class="slot" id="s2">💜</div></div>
+    <div class="m">
       <div class="rail"></div>
-      <div class="claw" id="claw">
-        <div class="rope" id="rope"></div>
-        <div class="head"></div>
-        <div class="arms" id="arms"><div class="al"></div><div class="ar"></div></div>
-      </div>
-      <div class="toy" id="t0" style="left:14%"><img src="anh1.png"></div>
-      <div class="toy" id="t1" style="left:42%"><img src="anh2.png"></div>
-      <div class="toy" id="t2" style="left:70%"><img src="anh3.png"></div>
+      <div class="claw" id="claw"><div class="rope" id="rope"></div><div class="head"></div><div class="arms" id="arms"><div class="al"></div><div class="ar"></div></div></div>
+      <div class="toy" id="t0"><img src="anh1.png"></div>
+      <div class="toy" id="t1"><img src="anh2.png"></div>
+      <div class="toy" id="t2"><img src="anh3.png"></div>
     </div>
     <div class="msg" id="msg">Di chuyển càng gắp và bấm THẢ CÀNG!</div>
     <div class="btns">
-      <button class="mv" onclick="mv(-9)">◀</button>
-      <button class="gr" onclick="gr()">🪻 THẢ CÀNG 🪻</button>
-      <button class="mv" onclick="mv(9)">▶</button>
+      <button class="mv" id="bl">◀</button>
+      <button class="gr" id="bgb">🪻 THẢ CÀNG 🪻</button>
+      <button class="mv" id="br">▶</button>
     </div>
   </div>
   <div id="card">
     <div class="inner">
       <div>🪻🌿✨🌸💜</div>
       <h2 style="color:#8e44ad;margin:6px 0">Thiệp Mời Kỷ Yếu</h2>
-      <div class="sub">Thân gửi: Tên Bạn Của Bạn 💜</div>
-      <div class="collage">
-        <img src="anh1.png"><img src="anh2.png"><img src="anh3.png">
-      </div>
+      <div class="wish">“Chúc mừng nhé em Vy, mời em đi chụp kỷ yếu của chị nhé 🤪😳🙄😊☺️😌😏😒!” 🌸💜</div>
+      <div class="col"><img src="anh1.png"><img src="anh2.png"><img src="anh3.png"></div>
       <div class="info">
         <div>🎓 <b>Nhân vật chính:</b> Tên Của Bạn – Lớp 12A1</div>
         <div>⏰ <b>Thời gian:</b> 08:30 | Chủ Nhật, 20/12/2026</div>
         <div>📍 <b>Địa điểm:</b> Sân trường THPT ...</div>
       </div>
-      <div class="wish">“Thanh xuân rực rỡ nhất là khi có bạn đồng hành. Đến chụp cùng mình thật nhiều tấm ảnh xinh nhé!” 🌸</div>
       <button class="re" onclick="location.reload()">🔄 Chơi gắp lại từ đầu</button>
     </div>
   </div>
 </div>
 <script>
 const bg=document.getElementById('bg'),ic=['🪻','🌸','💜','🌿','✿'];
-for(let i=0;i<16;i++){let s=document.createElement('span');s.className='petal';s.textContent=ic[i%5];s.style.left=Math.random()*100+'vw';s.style.animationDuration=(6+Math.random()*6)+'s';s.style.animationDelay=(Math.random()*4)+'s';bg.appendChild(s)}
+for(let i=0;i<15;i++){let s=document.createElement('span');s.className='p';s.textContent=ic[i%5];s.style.left=Math.random()*100+'vw';s.style.animationDuration=(6+Math.random()*6)+'s';s.style.animationDelay=(Math.random()*4)+'s';bg.appendChild(s)}
+
 let pos=50,busy=false,cnt=0;
-const toys=[{el:document.getElementById('t0'),ok:false,src:'anh1.png'},{el:document.getElementById('t1'),ok:false,src:'anh2.png'},{el:document.getElementById('t2'),ok:false,src:'anh3.png'}];
+const toys=[
+  {el:document.getElementById('t0'),ok:false,grabbed:false,src:'anh1.png',x:12,dir:1,spd:0.45},
+  {el:document.getElementById('t1'),ok:false,grabbed:false,src:'anh2.png',x:45,dir:-1,spd:0.55},
+  {el:document.getElementById('t2'),ok:false,grabbed:false,src:'anh3.png',x:75,dir:1,spd:0.4}
+];
+
+function animateToys(){
+  toys.forEach(t=>{
+    if(!t.ok && !t.grabbed){
+      t.x += t.dir * t.spd;
+      if(t.x >= 78){ t.x = 78; t.dir = -1; }
+      if(t.x <= 6){ t.x = 6; t.dir = 1; }
+      t.el.style.left = t.x + '%';
+    }
+  });
+  requestAnimationFrame(animateToys);
+}
+animateToys();
+
 function mv(d){if(busy)return;pos=Math.max(15,Math.min(85,pos+d));document.getElementById('claw').style.left=pos+'%'}
-function gr(){
+document.getElementById('bl').onclick=()=>mv(-9);
+document.getElementById('br').onclick=()=>mv(9);
+
+document.getElementById('bgb').onclick=()=>{
   if(busy)return;busy=true;
   const rope=document.getElementById('rope'),arms=document.getElementById('arms'),msg=document.getElementById('msg');
-  msg.textContent='Đang thả càng... hồi hộp quá! 🪻';
-  rope.style.height='175px';
+  msg.textContent='Đang thả càng... canh chuẩn nha! 🪻';
+  rope.style.height='170px';
   setTimeout(()=>{
     arms.classList.add('closed');
     const cx=arms.getBoundingClientRect().left+arms.offsetWidth/2;
     let hit=null;
-    toys.forEach(t=>{if(!t.ok){const r=t.el.getBoundingClientRect();if(Math.abs(cx-(r.left+r.width/2))<40)hit=t}});
-    if(hit){hit.ok=true;hit.el.style.transition='bottom .5s';hit.el.style.bottom='185px';msg.textContent='Trúng rồi!! Dễ thương xỉu 💜'}
-    else{msg.textContent='Hụt mất tiêu rồi, thử canh lại nha! 🌸'}
+    toys.forEach(t=>{
+      if(!t.ok){
+        const r=t.el.getBoundingClientRect();
+        if(Math.abs(cx-(r.left+r.width/2))<36) hit=t;
+      }
+    });
+    if(hit){
+      hit.grabbed=true;
+      hit.el.style.transition='bottom .45s';
+      hit.el.style.bottom='180px';
+      msg.textContent='Trúng rồi!! Giỏi quá ta 💜';
+    } else {
+      msg.textContent='Hụt mất tiêu rồi, thử canh lại nha! 🌸';
+    }
     rope.style.height='24px';
     setTimeout(()=>{
       arms.classList.remove('closed');
       if(hit){
+        hit.ok=true;
         hit.el.style.display='none';
         const sl=document.getElementById('s'+cnt);
-        sl.innerHTML='<img src="'+hit.src+'">';sl.classList.add('ok');cnt++;
-        if(cnt===3){msg.textContent='Đủ bộ rồi! Đang mở thiệp... ✨';setTimeout(()=>{document.getElementById('game').style.display='none';document.getElementById('card').style.display='block'},600);return}
+        sl.innerHTML='<img src="'+hit.src+'">';
+        sl.classList.add('ok');
+        cnt++;
+        if(cnt===3){
+          msg.textContent='Đủ bộ rồi! Đang mở thiệp... ✨';
+          setTimeout(()=>{
+            document.getElementById('game').style.display='none';
+            document.getElementById('card').style.display='block';
+          },600);
+          return;
+        }
       }
       busy=false;
-    },550);
-  },550);
-}
+    },500);
+  },480);
+};
 </script>
 </body>
 </html>
+
