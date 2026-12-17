@@ -18,17 +18,17 @@ h1{margin:4px 0;font-size:1.2rem}
 .slot{width:42px;height:42px;border-radius:50%;background:#fff;border:2px dashed #c39bd3;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .slot.ok{border:2.5px solid #8e44ad;transform:scale(1.08)}
 .slot img{width:100%;height:100%;object-fit:cover}
-.m{position:relative;width:100%;height:280px;background:linear-gradient(180deg,#fff,#f3e5f5);border-radius:18px;border:3px solid #d7bde2;overflow:hidden}
+.m{position:relative;width:100%;height:290px;background:linear-gradient(180deg,#fff,#f3e5f5);border-radius:18px;border:3px solid #d7bde2;overflow:hidden}
 .rail{position:absolute;top:14px;left:12px;right:12px;height:6px;background:#d2b4de;border-radius:6px}
 .claw{position:absolute;top:14px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;z-index:4}
-.rope{width:4px;height:24px;background:#8e44ad;transition:height .45s}
+.rope{width:4px;height:24px;background:#8e44ad;transition:height .4s ease-out}
 .head{width:26px;height:15px;background:#ff85a1;border-radius:10px 10px 4px 4px;border:2px solid #fff}
 .arms{position:relative;width:46px;height:25px}
 .al,.ar{position:absolute;top:-2px;width:18px;height:24px;border:4px solid #8e44ad;transition:transform .2s}
 .al{left:2px;border-right:none;border-bottom:none;border-radius:14px 0 0 14px;transform:rotate(18deg)}
 .ar{right:2px;border-left:none;border-bottom:none;border-radius:0 14px 14px 0;transform:rotate(-18deg)}
 .closed .al{transform:rotate(-14deg)}.closed .ar{transform:rotate(14deg)}
-.toy{position:absolute;bottom:14px;width:62px;height:62px;border-radius:50%;background:#fff;padding:3px;border:3px solid #bb8fce;box-shadow:0 4px 10px rgba(142,68,173,.25);z-index:3}
+.toy{position:absolute;width:58px;height:58px;border-radius:50%;background:#fff;padding:3px;border:3px solid #bb8fce;box-shadow:0 4px 10px rgba(142,68,173,.25);z-index:3}
 .toy img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 .btns{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:12px}
 button{border:none;border-radius:50px;font-weight:700;cursor:pointer}
@@ -51,9 +51,9 @@ button{border:none;border-radius:50px;font-weight:700;cursor:pointer}
   <span class="c tl">🪻🌸</span><span class="c tr">🌿💜</span><span class="c bl">🌸🌿</span><span class="c br">🪻✨</span>
   <div id="game">
     <h1>💜 Gắp Đủ 3 Tấm Ảnh Nhé! 💜</h1>
-    <div class="sub">Mấy bé ảnh đang chạy trốn đó, canh chuẩn nha~</div>
+    <div class="sub">Ảnh bay lượn khắp lồng kính, canh chuẩn nha~</div>
     <div class="slots"><div class="slot" id="s0">🌸</div><div class="slot" id="s1">🪻</div><div class="slot" id="s2">💜</div></div>
-    <div class="m">
+    <div class="m" id="machine">
       <div class="rail"></div>
       <div class="claw" id="claw"><div class="rope" id="rope"></div><div class="head"></div><div class="arms" id="arms"><div class="al"></div><div class="ar"></div></div></div>
       <div class="toy" id="t0"><img src="anh1.png"></div>
@@ -71,7 +71,7 @@ button{border:none;border-radius:50px;font-weight:700;cursor:pointer}
     <div class="inner">
       <div>🪻🌿✨🌸💜</div>
       <h2 style="color:#8e44ad;margin:6px 0">Thiệp Mời Kỷ Yếu</h2>
-      <div class="wish">“Chúc mừng nhé em Vy, mời em đi chụp kỷ yếu của chị nhé 🤪😳🙄😊☺️😌😏😒!” 🌸💜</div>
+      <div class="wish">“Chúc mừng nhé em Vy, mời em đi chụp kỷ yếu cùng nha!” 🌸💜</div>
       <div class="col"><img src="anh1.png"><img src="anh2.png"><img src="anh3.png"></div>
       <div class="info">
         <div>🎓 <b>Nhân vật chính:</b> Tên Của Bạn – Lớp 12A1</div>
@@ -87,24 +87,32 @@ const bg=document.getElementById('bg'),ic=['🪻','🌸','💜','🌿','✿'];
 for(let i=0;i<15;i++){let s=document.createElement('span');s.className='p';s.textContent=ic[i%5];s.style.left=Math.random()*100+'vw';s.style.animationDuration=(6+Math.random()*6)+'s';s.style.animationDelay=(Math.random()*4)+'s';bg.appendChild(s)}
 
 let pos=50,busy=false,cnt=0;
+const machine=document.getElementById('machine');
 const toys=[
-  {el:document.getElementById('t0'),ok:false,grabbed:false,src:'anh1.png',x:12,dir:1,spd:0.45},
-  {el:document.getElementById('t1'),ok:false,grabbed:false,src:'anh2.png',x:45,dir:-1,spd:0.55},
-  {el:document.getElementById('t2'),ok:false,grabbed:false,src:'anh3.png',x:75,dir:1,spd:0.4}
+  {el:document.getElementById('t0'),ok:false,grabbed:false,src:'anh1.png',x:30,y:150,vx:2.1,vy:1.6},
+  {el:document.getElementById('t1'),ok:false,grabbed:false,src:'anh2.png',x:140,y:200,vx:-2.4,vy:1.9},
+  {el:document.getElementById('t2'),ok:false,grabbed:false,src:'anh3.png',x:220,y:120,vx:1.9,vy:-2.1}
 ];
 
-function animateToys(){
+function loop(){
+  const maxW=machine.clientWidth-62;
+  const maxH=machine.clientHeight-62;
+  const minY=85;
   toys.forEach(t=>{
     if(!t.ok && !t.grabbed){
-      t.x += t.dir * t.spd;
-      if(t.x >= 78){ t.x = 78; t.dir = -1; }
-      if(t.x <= 6){ t.x = 6; t.dir = 1; }
-      t.el.style.left = t.x + '%';
+      t.x+=t.vx;
+      t.y+=t.vy;
+      if(t.x<=4){t.x=4;t.vx*=-1}
+      if(t.x>=maxW){t.x=maxW;t.vx*=-1}
+      if(t.y<=minY){t.y=minY;t.vy*=-1}
+      if(t.y>=maxH){t.y=maxH;t.vy*=-1}
+      t.el.style.left=t.x+'px';
+      t.el.style.top=t.y+'px';
     }
   });
-  requestAnimationFrame(animateToys);
+  requestAnimationFrame(loop);
 }
-animateToys();
+loop();
 
 function mv(d){if(busy)return;pos=Math.max(15,Math.min(85,pos+d));document.getElementById('claw').style.left=pos+'%'}
 document.getElementById('bl').onclick=()=>mv(-9);
@@ -114,24 +122,28 @@ document.getElementById('bgb').onclick=()=>{
   if(busy)return;busy=true;
   const rope=document.getElementById('rope'),arms=document.getElementById('arms'),msg=document.getElementById('msg');
   msg.textContent='Đang thả càng... canh chuẩn nha! 🪻';
-  rope.style.height='170px';
+  rope.style.height='185px';
   setTimeout(()=>{
     arms.classList.add('closed');
-    const cx=arms.getBoundingClientRect().left+arms.offsetWidth/2;
+    const cr=arms.getBoundingClientRect();
+    const cx=cr.left+cr.width/2;
+    const cy=cr.top+cr.height/2;
     let hit=null;
     toys.forEach(t=>{
       if(!t.ok){
         const r=t.el.getBoundingClientRect();
-        if(Math.abs(cx-(r.left+r.width/2))<36) hit=t;
+        const tx=r.left+r.width/2;
+        const ty=r.top+r.height/2;
+        if(Math.abs(cx-tx)<34 && Math.abs(cy-ty)<45) hit=t;
       }
     });
     if(hit){
       hit.grabbed=true;
-      hit.el.style.transition='bottom .45s';
-      hit.el.style.bottom='180px';
-      msg.textContent='Trúng rồi!! Giỏi quá ta 💜';
+      hit.el.style.transition='top .45s ease-out';
+      hit.el.style.top='45px';
+      msg.textContent='Trúng rồi!! Đẳng cấp á cô gái Vy hay đi, vô tri💜';
     } else {
-      msg.textContent='Hụt mất tiêu rồi, thử canh lại nha! 🌸';
+      msg.textContent='Hụt mất tiêu rồi, tưởng dễ hả! 🌸';
     }
     rope.style.height='24px';
     setTimeout(()=>{
@@ -153,10 +165,9 @@ document.getElementById('bgb').onclick=()=>{
         }
       }
       busy=false;
-    },500);
-  },480);
+    },480);
+  },420);
 };
 </script>
 </body>
 </html>
-
